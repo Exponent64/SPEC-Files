@@ -1,0 +1,20 @@
+[source.crates-io]
+replace-with = "vendored-sources"
+
+[source."git+https://github.com/MalpenZibo/iced_layershell?tag=v0.6.2"]
+git = "https://github.com/MalpenZibo/iced_layershell"
+tag = "v0.6.2"
+replace-with = "vendored-sources"
+
+[source."git+https://github.com/MalpenZibo/softbuffer?branch=wayland-argb"]
+git = "https://github.com/MalpenZibo/softbuffer"
+branch = "wayland-argb"
+replace-with = "vendored-sources"
+
+[source."git+https://github.com/romanstingler/hyprland-rs-next?rev=7d5efed08c7ba28f134d31ff5fe57dba54ea6477"]
+git = "https://github.com/romanstingler/hyprland-rs-next"
+rev = "7d5efed08c7ba28f134d31ff5fe57dba54ea6477"
+replace-with = "vendored-sources"
+
+[source.vendored-sources]
+directory = "vendor"

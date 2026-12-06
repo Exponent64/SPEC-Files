@@ -1,0 +1,77 @@
+# SPDX-FileCopyrightText: Copyright 2026 Exponent64
+#
+# SPDX-License-Identifier: Apache-2.0
+
+name: vendor
+
+permissions: {}
+
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        required: true
+        type: string
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  vendor:
+    name: Generate vendor files
+    if: github.triggering_actor == 'exponent64'
+
+    runs-on: ubuntu-26.04
+    container: docker.io/library/fedora:latest@sha256:a7d72ba2745b100a3351087472e5ee7b2450af7cf331e7673007e3817612839c
+    permissions:
+      contents: read # To read contents
+
+    outputs:
+      digests: ${{ steps.sha.outputs.digests }}
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install packages
+        run: |
+          dnf upgrade -y --refresh
+          dnf install -y rpm-build rpmdevtools cargo
+
+      - name: Generate files
+        run: |
+          chmod +x ./scripts/vendor.sh
+          ./scripts/vendor.sh ${{ inputs.package }}
+
+      - name: Record digests
+        id: sha
+        run: |
+          {
+            echo 'digests<<DIGESTS_EOF'
+            (sha512sum target/*)
+            echo 'DIGESTS_EOF'
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Upload vendor.toml
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: vendor-artifacts
+          path: target/*
+          if-no-files-found: error
+          retention-days: 5
+
+  attest:
+    needs: vendor
+    if: github.triggering_actor == 'exponent64'
+    permissions:
+      artifact-metadata: write # To create the artifact storage record
+      attestations: write # To persist the attestation
+      id-token: write # To give the action the ability to mint the OIDC token
+
+    uses: $/.github/workflows/attestation.yml
+    with:
+      package: ${{ inputs.package }}
+      digests: ${{ needs.vendor.outputs.digests }}
