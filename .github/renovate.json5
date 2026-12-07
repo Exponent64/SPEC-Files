@@ -1,4 +1,20 @@
 {
     extends: ["config:best-practices", "group:allNonMajor", "schedule:weekly"],
     minimumReleaseAge: "7 days",
+    customManagers: [
+        {
+            customType: "regex",
+            managerFilePatterns: ["**/*.spec"],
+            matchStrings: [
+                "# renovate: datasource=(?<datasource>.*?) depName=(?<depName>.*?)\n%global \\S+ (?<currentDigest>.*)\\n[\\s\\S]*?Version:\\s*(?<currentValue>\\d+\\.\\d+\\.\\d+)",
+            ],
+        },
+    ],
+    packageRules: [
+        {
+            matchDatasources: ["github-tags"],
+            extractVersion: "^v(?<version>\\d+\\.\\d+\\.\\d+)$",
+            allowedVersions: "/^\\d+\\.\\d+\\.\\d+$/",
+        },
+    ],
 }
