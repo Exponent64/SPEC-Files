@@ -11,7 +11,7 @@ URL:            https://github.com/MalpenZibo/ashell
 Source0:        %{url}/archive/%{release_commit}.tar.gz
 Source1:        %{name}-vendor.tar.xz
 Source2:        vendor.toml
-Source3:        source-files
+Source3:        checksums.txt
 
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  clang-devel

@@ -19,7 +19,7 @@ mkdir -p -- "${TARGET_DIR}"
 (
     cd -- "${WORK_DIR}"
     spectool --get-files "${SPEC}"
-    sha512sum --check --ignore-missing source-files
+    sha512sum --check --ignore-missing checksums.txt
 )
 
 tar -xzf "${WORK_DIR}/${COMMIT}.tar.gz" -C "${WORK_DIR}"
