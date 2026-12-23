@@ -1,0 +1,15 @@
+--- a/packaging/linux/elio.desktop
++++ b/packaging/linux/elio.desktop
+@@ -3,9 +3,9 @@ Type=Application
+ Name=elio
+ Comment=Snappy terminal file manager with rich previews
+ Icon=elio
+-TryExec=elio
+-Exec=elio %f
+-Terminal=true
++TryExec=/usr/bin/alacritty --command /usr/bin/elio
++Exec=/usr/bin/alacritty --command /usr/bin/elio %f
++Terminal=false
+ MimeType=inode/directory;
+ Categories=System;FileManager;FileTools;ConsoleOnly;
+ Keywords=Files;Folders;Directory;Manager;Explorer;Terminal;TUI;Preview;
