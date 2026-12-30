@@ -1,0 +1,2 @@
+*.spec linguist-detectable=true
+*.spec linguist-language=RPM-Spec
