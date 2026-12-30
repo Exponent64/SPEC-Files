@@ -1,13 +1,14 @@
 {
-    extends: ["config:best-practices", "group:allNonMajor", "schedule:weekly"],
-    minimumReleaseAge: "7 days",
+    extends: ["config:best-practices", "group:allNonMajor"],
+    minimumReleaseAge: "3 days",
     customManagers: [
         {
             customType: "regex",
             managerFilePatterns: ["**/*.spec"],
             matchStrings: [
-                "# renovate: datasource=(?<datasource>.*?) depName=(?<depName>.*?)\n%global \\S+ (?<currentDigest>.*)\\n[\\s\\S]*?Version:\\s*(?<currentValue>\\d+\\.\\d+\\.\\d+)",
+                "%global release_commit (?<currentDigest>[a-f0-9]+)\\n[\\s\\S]*?Version:\\s*(?<currentValue>\\d+\\.\\d+\\.\\d+)\\n[\\s\\S]*?URL:\\s*https://github\\.com/(?<depName>\\S+)",
             ],
+            datasourceTemplate: "github-tags",
         },
     ],
     packageRules: [

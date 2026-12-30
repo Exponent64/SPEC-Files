@@ -1,9 +1,8 @@
-# renovate: datasource=github-tags depName=elio-fm/elio
 %global release_commit 01d140200c481e63effdd97c13132a5f28c6d518
 
 Name:           elio
 Version:        1.16.0
-Release:        1%{dist}
+Release:        2%{dist}
 Summary:        Terminal-native file manager with rich previews and inline images
 
 License:        MIT
@@ -49,7 +48,7 @@ desktop-file-validate packaging/linux/%{name}.desktop
 %files
 %license LICENSE-MIT
 %doc README.md CHANGELOG.md
-%{_bindir}/elio
+%{_bindir}/%{name}
 %{_datadir}/applications/%{name}.desktop
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 

@@ -1,4 +1,3 @@
-# renovate: datasource=github-tags depName=MalpenZibo/ashell
 %global release_commit b5302b1fa813e83036728fdfa782498041a8d545
 
 Name:           ashell
